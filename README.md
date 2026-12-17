@@ -1,93 +1,119 @@
 # ArenaPulse Platform
 
+A cloud-native, event-driven gaming analytics platform built
+as a hands-on DevOps and infrastructure engineering laboratory.
 
+## Overview
 
-## Getting started
+ArenaPulse simulates a real-time gaming environment using
+synthetic player activity and event-driven microservices.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The project explores infrastructure automation, container
+orchestration, distributed systems, observability, security
+and operational resilience.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Project Status
 
-## Add your files
+Active development.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+The current implementation provides a local Linux environment,
+Docker Engine and a containerised Nginx deployment.
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/devops-group7004751/arenapulse-platform.git
-git branch -M main
-git push -uf origin main
-```
+## Technology Stack
 
-## Integrate with your tools
+| Category | Technology | Status |
+|---|---|---|
+| Operating system | Ubuntu Linux | Implemented |
+| Virtualisation | Colima | Implemented |
+| Containerisation | Docker | Implemented |
+| Infrastructure as Code | Terraform | Planned |
+| Configuration management | Ansible | Planned |
+| Orchestration | Kubernetes / k3d | Planned |
+| Continuous integration | GitHub Actions | Planned |
+| Continuous deployment | Argo CD | Planned |
+| Messaging | Apache Kafka | Planned |
+| Database | Apache Cassandra | Planned |
+| Search and logging | OpenSearch | Planned |
+| Monitoring | Prometheus | Planned |
+| Visualisation | Grafana | Planned |
+| Alerting | Alertmanager | Planned |
+| Security scanning | Trivy | Planned |
+| Runtime security | Falco | Planned |
+| Policy enforcement | Kyverno | Planned |
+| Cloud infrastructure | AWS | Deferred |
 
-* [Set up project integrations](https://gitlab.com/devops-group7004751/arenapulse-platform/-/settings/integrations)
+## Engineering Objectives
 
-## Collaborate with your team
+- Provision reproducible infrastructure using Terraform.
+- Automate configuration management.
+- Deploy and operate a multi-node Kubernetes cluster.
+- Implement continuous integration and GitOps delivery.
+- Process synthetic gaming events in real time.
+- Monitor infrastructure and application performance.
+- Implement security controls throughout the delivery lifecycle.
+- Test failure recovery and operational resilience.
+- Maintain technical documentation and operational runbooks.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Repository Strategy
 
-## Test and Deploy
+The project uses two complementary repositories.
 
-Use the built-in continuous integration in GitLab.
+| Repository | Platform | Responsibility |
+|---|---|---|
+| arenapulse-platform | GitLab | Infrastructure, applications and documentation |
+| arenapulse-ci | GitHub | CI automation and validation workflows (planned) |
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+GitLab serves as the authoritative source for platform configuration.
 
-***
+## Local Environment
 
-# Editing this README
+The local development environment runs on Apple Silicon using
+an ARM64 Ubuntu virtual machine managed by Colima.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+| Resource | Allocation |
+|---|---|
+| Virtual CPUs | 8 |
+| Memory | 8 GiB |
+| Container data disk | 35 GiB |
+| Container runtime | Docker |
+| Virtualisation | Apple Virtualization Framework |
 
-## Suggestions for a good README
+See the [local environment documentation](docs/architecture/local-environment.md).
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Architecture Decisions
 
-## Name
-Choose a self-explaining name for your project.
+Architecture Decision Records document technical choices,
+alternatives and operational trade-offs.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- [ADR-0001 - Local virtualisation with Colima](docs/decisions/0001-use-colima-for-local-virtualisation.md)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Development Roadmap
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- [x] Configure the local development environment
+- [x] Provision the Linux virtual machine
+- [x] Validate Docker networking and resource isolation
+- [x] Establish repository configuration
+- [ ] Implement Infrastructure as Code
+- [ ] Deploy Kubernetes
+- [ ] Implement CI/CD
+- [ ] Develop event-driven microservices
+- [ ] Deploy the observability stack
+- [ ] Implement security controls
+- [ ] Perform resilience testing
+- [ ] Document operational procedures
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Cost Management
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+The laboratory is designed to operate without additional
+cloud expenditure.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Cloud deployments remain deferred until a suitable
+zero-cost environment is available.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Limitations
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+The local environment runs on a single physical host.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+It supports experimentation with distributed workloads and
+node-level failures, while physical host failure remains
+a single point of failure.
