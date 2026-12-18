@@ -1,0 +1,6 @@
+project            = "ArenaPulse"
+environment        = "staging"
+region             = "eu-west-1"
+nodes              = 6
+monitoring_enabled = true
+high_availability  = true
