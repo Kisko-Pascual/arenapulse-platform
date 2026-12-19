@@ -24,3 +24,29 @@ output "frontend_network" {
     gateway = local.frontend_gateway
   }
 }
+
+output "nginx_image" {
+  description = "Terraform-managed Nginx image"
+
+  value = {
+    name     = docker_image.nginx.name
+    image_id = docker_image.nginx.image_id
+  }
+}
+
+output "nginx_container" {
+  description = "Terraform-managed Nginx container"
+
+  value = {
+    id       = docker_container.proxy.id
+    name     = docker_container.proxy.name
+    image    = docker_container.proxy.image
+    network  = docker_network.frontend.name
+    endpoint = local.nginx_endpoint
+  }
+}
+
+output "nginx_endpoint" {
+  description = "Local HTTP endpoint for Nginx"
+  value       = local.nginx_endpoint
+}
