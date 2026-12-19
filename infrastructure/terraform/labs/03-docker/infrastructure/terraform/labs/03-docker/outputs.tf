@@ -50,3 +50,4 @@ output "nginx_endpoint" {
   description = "Local HTTP endpoint for Nginx"
   value       = local.nginx_endpoint
 }
+
